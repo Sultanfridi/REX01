@@ -1,0 +1,1289 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Riyadh Premium Properties — Add Property</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&family=Noto+Kufi+Arabic:wght@400;600&display=swap" rel="stylesheet" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+  :root {
+    --green:        #3d9b42;
+    --green-dark:   #2e7a32;
+    --green-deep:   #1b5e20;
+    --green-light:  #e8f5e9;
+    --green-mid:    #c8e6c9;
+    --accent:       #f9a825;
+    --ink:          #1a2b1b;
+    --ink-soft:     #3d4f3e;
+    --muted:        #7a9178;
+    --surface:      #f4faf4;
+    --white:        #ffffff;
+    --border:       #d0e8d1;
+    --shadow:       0 4px 24px rgba(30,60,30,.10);
+    --radius:       16px;
+    --radius-sm:    10px;
+    --font-display: 'Cormorant Garamond', serif;
+    --font-body:    'DM Sans', sans-serif;
+    --font-arabic:  'Noto Kufi Arabic', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--surface);
+    color: var(--ink);
+    min-height: 100vh;
+  }
+
+  /* ─── HEADER ─── */
+  header {
+    background: var(--green-deep);
+    color: var(--white);
+    padding: 0 48px;
+    height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 16px rgba(0,0,0,.18);
+  }
+  .logo {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: .01em;
+    color: var(--white);
+  }
+  .logo span { color: var(--accent); }
+  .badge {
+    background: rgba(255,255,255,.12);
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 20px;
+    padding: 5px 16px;
+    font-size: .78rem;
+    font-weight: 500;
+    color: var(--green-mid);
+    letter-spacing: .04em;
+    text-transform: uppercase;
+  }
+
+  /* ─── LAYOUT ─── */
+  main {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 48px 32px 80px;
+    display: grid;
+    grid-template-columns: 420px 1fr;
+    gap: 40px;
+    align-items: start;
+  }
+
+  /* ─── FORM PANEL ─── */
+  .form-panel {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    position: sticky;
+    top: 96px;
+  }
+  .form-header {
+    background: linear-gradient(135deg, var(--green) 0%, var(--green-deep) 100%);
+    padding: 28px 32px 24px;
+  }
+  .form-header h2 {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+  .form-header p {
+    font-size: .83rem;
+    color: rgba(255,255,255,.7);
+    font-weight: 400;
+  }
+  form { padding: 28px 32px; display: flex; flex-direction: column; gap: 18px; }
+
+  /* ─── UPLOAD ZONE ─── */
+  .upload-zone {
+    border: 2px dashed var(--green-mid);
+    border-radius: var(--radius-sm);
+    background: var(--green-light);
+    padding: 28px 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color .2s, background .2s;
+    position: relative;
+  }
+  .upload-zone:hover { border-color: var(--green); background: #dff0e0; }
+  .upload-zone input[type="file"] {
+    position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%;
+  }
+  .upload-icon {
+    width: 44px; height: 44px;
+    background: var(--green);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 12px;
+  }
+  .upload-icon svg { width: 22px; height: 22px; fill: none; stroke: #fff; stroke-width: 2; }
+  .upload-zone h4 { font-size: .92rem; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+  .upload-zone p { font-size: .78rem; color: var(--muted); }
+  .preview-strip {
+    display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px;
+  }
+  .preview-strip img {
+    width: 58px; height: 58px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 2px solid var(--green);
+  }
+
+  /* ─── FIELD GROUP ─── */
+  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  .field label {
+    font-size: .75rem;
+    font-weight: 600;
+    color: var(--ink-soft);
+    text-transform: uppercase;
+    letter-spacing: .06em;
+  }
+  .field input,
+  .field select,
+  .field textarea {
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 10px 14px;
+    font-family: var(--font-body);
+    font-size: .88rem;
+    color: var(--ink);
+    background: var(--surface);
+    outline: none;
+    transition: border-color .2s, box-shadow .2s;
+    width: 100%;
+  }
+  .field input:focus,
+  .field select:focus,
+  .field textarea:focus {
+    border-color: var(--green);
+    box-shadow: 0 0 0 3px rgba(61,155,66,.12);
+    background: var(--white);
+  }
+  .field textarea { resize: vertical; min-height: 80px; }
+  .field input[type="number"] { -moz-appearance: textfield; }
+  .field input[type="number"]::-webkit-inner-spin-button,
+  .field input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; }
+
+  .field-arabic input {
+    font-family: var(--font-arabic);
+    direction: rtl;
+    text-align: right;
+  }
+
+  /* ─── AMENITIES ─── */
+  .amenities-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .amenity-check {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: .8rem;
+    color: var(--ink-soft);
+    transition: border-color .15s, background .15s;
+    user-select: none;
+  }
+  .amenity-check input { display: none; }
+  .amenity-check .box {
+    width: 16px; height: 16px;
+    border: 2px solid var(--green-mid);
+    border-radius: 4px;
+    flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    transition: background .15s, border-color .15s;
+  }
+  .amenity-check input:checked ~ .box {
+    background: var(--green);
+    border-color: var(--green);
+  }
+  .amenity-check input:checked ~ .box::after {
+    content: '✓';
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+  }
+  .amenity-check:has(input:checked) {
+    border-color: var(--green);
+    background: var(--green-light);
+    color: var(--green-deep);
+  }
+
+  /* ─── SUBMIT BUTTON ─── */
+  .btn-submit {
+    background: linear-gradient(135deg, var(--green) 0%, var(--green-dark) 100%);
+    color: var(--white);
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: 14px 24px;
+    font-family: var(--font-body);
+    font-size: .92rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: transform .15s, box-shadow .15s;
+    letter-spacing: .02em;
+  }
+  .btn-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(30,100,30,.28);
+  }
+  .btn-submit:active { transform: translateY(0); }
+
+  /* ─── GALLERY PANEL ─── */
+  .gallery-panel {}
+  .gallery-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 28px;
+  }
+  .gallery-header h2 {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .count-badge {
+    background: var(--green);
+    color: #fff;
+    font-size: .78rem;
+    font-weight: 700;
+    border-radius: 20px;
+    padding: 4px 14px;
+    letter-spacing: .04em;
+  }
+
+  /* ─── EMPTY STATE ─── */
+  .empty-state {
+    background: var(--white);
+    border: 1.5px dashed var(--border);
+    border-radius: var(--radius);
+    padding: 72px 32px;
+    text-align: center;
+  }
+  .empty-state .icon {
+    width: 72px; height: 72px;
+    background: var(--green-light);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 20px;
+  }
+  .empty-state .icon svg { width: 34px; height: 34px; stroke: var(--green); fill: none; stroke-width: 1.5; }
+  .empty-state h3 {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    color: var(--ink-soft);
+    margin-bottom: 8px;
+  }
+  .empty-state p { font-size: .85rem; color: var(--muted); }
+
+  /* ─── PROPERTY CARDS ─── */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 24px;
+  }
+  .prop-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    animation: cardIn .4s cubic-bezier(.22,1,.36,1) both;
+    transition: transform .2s, box-shadow .2s;
+  }
+  .prop-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 36px rgba(30,60,30,.15);
+  }
+  @keyframes cardIn {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ─── IMAGE CAROUSEL ─── */
+  .carousel {
+    position: relative;
+    height: 220px;
+    overflow: hidden;
+    background: var(--green-light);
+  }
+  .carousel-slides {
+    display: flex;
+    height: 100%;
+    transition: transform .35s cubic-bezier(.4,0,.2,1);
+  }
+  .carousel-slides img {
+    flex-shrink: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .carousel-no-img {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted);
+    font-size: .82rem;
+    gap: 8px;
+  }
+  .carousel-no-img svg { width: 40px; height: 40px; stroke: var(--green-mid); fill: none; stroke-width: 1.5; }
+  .carousel-btn {
+    position: absolute;
+    top: 50%; transform: translateY(-50%);
+    background: rgba(255,255,255,.88);
+    border: none;
+    border-radius: 50%;
+    width: 32px; height: 32px;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0,0,0,.16);
+    transition: background .15s;
+    z-index: 2;
+  }
+  .carousel-btn:hover { background: var(--white); }
+  .carousel-btn.prev { left: 10px; }
+  .carousel-btn.next { right: 10px; }
+  .carousel-btn svg { width: 14px; height: 14px; stroke: var(--ink); fill: none; stroke-width: 2.5; }
+  .carousel-dots {
+    position: absolute;
+    bottom: 10px; left: 50%; transform: translateX(-50%);
+    display: flex; gap: 5px;
+  }
+  .carousel-dots span {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.5);
+    cursor: pointer;
+    transition: background .2s, transform .2s;
+  }
+  .carousel-dots span.active {
+    background: var(--white);
+    transform: scale(1.3);
+  }
+  .prop-type-badge {
+    position: absolute;
+    top: 14px; left: 14px;
+    background: var(--green-deep);
+    color: #fff;
+    font-size: .7rem;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    border-radius: 6px;
+    padding: 4px 10px;
+    z-index: 2;
+  }
+  .img-count {
+    position: absolute;
+    bottom: 10px; right: 12px;
+    background: rgba(0,0,0,.45);
+    color: #fff;
+    font-size: .7rem;
+    border-radius: 10px;
+    padding: 2px 8px;
+    z-index: 2;
+  }
+
+  /* ─── CARD BODY ─── */
+  .card-body { padding: 20px 22px 18px; }
+  .card-title {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 2px;
+    line-height: 1.2;
+  }
+  .card-title-ar {
+    font-family: var(--font-arabic);
+    font-size: .85rem;
+    color: var(--muted);
+    direction: rtl;
+    margin-bottom: 10px;
+  }
+  .card-location {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: .78rem;
+    color: var(--muted);
+    margin-bottom: 14px;
+  }
+  .card-location svg { width: 13px; height: 13px; stroke: var(--green); fill: none; stroke-width: 2; flex-shrink: 0; }
+  .card-price {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--green-deep);
+    margin-bottom: 14px;
+    letter-spacing: -.01em;
+  }
+  .card-price span { font-size: .78rem; font-weight: 500; color: var(--muted); font-family: var(--font-body); }
+  .card-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 14px;
+  }
+  .stat {
+    background: var(--white);
+    padding: 10px 6px;
+    text-align: center;
+  }
+  .stat-val {
+    font-size: .95rem;
+    font-weight: 700;
+    color: var(--ink);
+    display: block;
+  }
+  .stat-label {
+    font-size: .68rem;
+    color: var(--muted);
+    margin-top: 1px;
+    display: block;
+  }
+  .card-amenities {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 14px;
+  }
+  .amenity-tag {
+    background: var(--green-light);
+    color: var(--green-dark);
+    border-radius: 6px;
+    padding: 3px 9px;
+    font-size: .7rem;
+    font-weight: 500;
+  }
+  .card-desc {
+    font-size: .8rem;
+    color: var(--ink-soft);
+    line-height: 1.6;
+    margin-bottom: 16px;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid var(--border);
+    padding-top: 14px;
+  }
+  .card-meta { font-size: .72rem; color: var(--muted); }
+  .card-meta strong { color: var(--ink-soft); }
+  .btn-delete {
+    background: none;
+    border: 1.5px solid #fca5a5;
+    border-radius: 8px;
+    color: #dc2626;
+    font-size: .75rem;
+    font-weight: 600;
+    padding: 6px 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    transition: background .15s;
+  }
+  .btn-delete:hover { background: #fef2f2; }
+  .btn-delete svg { width: 13px; height: 13px; stroke: currentColor; fill: none; stroke-width: 2; }
+
+  /* ─── EDIT MODE FORM HEADER ─── */
+  .form-header.edit-mode {
+    background: linear-gradient(135deg, #b45309 0%, #78350f 100%);
+  }
+  .form-header.edit-mode h2::before {
+    content: '✎ ';
+  }
+  .btn-submit.edit-mode {
+    background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+  }
+  .btn-cancel-edit {
+    background: none;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    color: var(--muted);
+    font-family: var(--font-body);
+    font-size: .85rem;
+    font-weight: 500;
+    padding: 10px 20px;
+    cursor: pointer;
+    transition: border-color .15s, color .15s;
+    display: none;
+  }
+  .btn-cancel-edit.visible { display: block; }
+  .btn-cancel-edit:hover { border-color: var(--ink-soft); color: var(--ink); }
+
+  /* ─── CARD ACTION BUTTONS ─── */
+  .card-actions { display: flex; align-items: center; gap: 6px; }
+  .btn-edit {
+    background: none;
+    border: 1.5px solid var(--green-mid);
+    border-radius: 8px;
+    color: var(--green-dark);
+    font-size: .75rem;
+    font-weight: 600;
+    padding: 6px 12px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    transition: background .15s, border-color .15s;
+  }
+  .btn-edit:hover { background: var(--green-light); border-color: var(--green); }
+  .btn-edit svg { width: 13px; height: 13px; stroke: currentColor; fill: none; stroke-width: 2; }
+  .btn-pdf {
+    background: none;
+    border: 1.5px solid #bfdbfe;
+    border-radius: 8px;
+    color: #1d4ed8;
+    font-size: .75rem;
+    font-weight: 600;
+    padding: 6px 12px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    transition: background .15s;
+  }
+  .btn-pdf:hover { background: #eff6ff; }
+  .btn-pdf svg { width: 13px; height: 13px; stroke: currentColor; fill: none; stroke-width: 2; }
+
+  /* ─── TOAST ─── */
+  .toast {
+    position: fixed;
+    bottom: 32px; right: 32px;
+    background: var(--green-deep);
+    color: #fff;
+    border-radius: var(--radius-sm);
+    padding: 14px 22px;
+    font-size: .88rem;
+    font-weight: 500;
+    box-shadow: 0 8px 24px rgba(0,0,0,.22);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transform: translateY(80px);
+    opacity: 0;
+    transition: transform .3s cubic-bezier(.22,1,.36,1), opacity .3s;
+    z-index: 999;
+    pointer-events: none;
+  }
+  .toast.show { transform: translateY(0); opacity: 1; }
+  .toast svg { width: 18px; height: 18px; stroke: #a5d6a7; fill: none; stroke-width: 2.5; }
+
+  /* ─── PDF RENDER LAYER (off-screen, captured by html2canvas) ─── */
+  #pdfPrintLayer {
+    position: fixed;
+    left: -9999px;
+    top: 0;
+    width: 794px;        /* A4 at 96dpi */
+    background: #fff;
+    z-index: -1;
+    pointer-events: none;
+  }
+  .pdf-page { width: 794px; background: #fff; font-family: Georgia, serif; color: #111; }
+  .pdf-header {
+    background: #1b5e20;
+    color: #fff;
+    padding: 26px 36px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .pdf-logo { font-size: 1.25rem; font-weight: 700; color: #fff; letter-spacing: .01em; }
+  .pdf-logo span { color: #f9a825; }
+  .pdf-tagline { font-size: .68rem; color: #a5d6a7; margin-top: 3px; text-transform: uppercase; letter-spacing: .08em; }
+  .pdf-ref { font-size: .72rem; color: rgba(255,255,255,.65); text-align: right; line-height: 1.6; }
+  .pdf-hero { width: 100%; height: 280px; object-fit: cover; display: block; }
+  .pdf-hero-placeholder {
+    width: 100%; height: 160px;
+    background: #e8f5e9;
+    display: flex; align-items: center; justify-content: center;
+    color: #7a9178; font-size: .85rem;
+  }
+  .pdf-body { padding: 28px 36px; }
+  .pdf-type-pill {
+    display: inline-block;
+    background: #1b5e20;
+    color: #fff;
+    font-size: .65rem; font-weight: 700;
+    letter-spacing: .08em; text-transform: uppercase;
+    border-radius: 5px; padding: 3px 10px; margin-bottom: 10px;
+  }
+  .pdf-name { font-size: 1.7rem; font-weight: 700; color: #1a2b1b; margin-bottom: 2px; line-height: 1.2; }
+  .pdf-name-ar { font-size: .9rem; color: #7a9178; direction: rtl; margin-bottom: 8px; }
+  .pdf-location { font-size: .78rem; color: #3d4f3e; margin-bottom: 14px; }
+  .pdf-price { font-size: 1.5rem; font-weight: 700; color: #1b5e20; margin-bottom: 18px; }
+  .pdf-price span { font-size: .75rem; color: #7a9178; font-weight: 400; }
+  .pdf-stats {
+    display: grid; grid-template-columns: repeat(4,1fr);
+    border: 1px solid #d0e8d1; border-radius: 8px;
+    overflow: hidden; margin-bottom: 18px;
+  }
+  .pdf-stat {
+    padding: 12px 8px; text-align: center;
+    border-right: 1px solid #d0e8d1;
+  }
+  .pdf-stat:last-child { border-right: none; }
+  .pdf-stat-val { font-size: 1rem; font-weight: 700; display: block; color: #1a2b1b; }
+  .pdf-stat-label { font-size: .62rem; color: #7a9178; text-transform: uppercase; letter-spacing: .05em; margin-top: 2px; display: block; }
+  .pdf-section-title { font-size: .65rem; font-weight: 700; color: #3d9b42; text-transform: uppercase; letter-spacing: .1em; margin-bottom: 8px; }
+  .pdf-amenities { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 18px; }
+  .pdf-amenity { background: #e8f5e9; color: #1b5e20; border-radius: 5px; padding: 3px 9px; font-size: .68rem; font-weight: 500; }
+  .pdf-desc { font-size: .78rem; color: #3d4f3e; line-height: 1.7; margin-bottom: 22px; }
+  .pdf-footer {
+    border-top: 1px solid #d0e8d1; padding-top: 14px;
+    display: flex; justify-content: space-between;
+    font-size: .66rem; color: #7a9178;
+  }
+  .pdf-watermark { text-align: center; font-size: .6rem; color: #bdbdbd; margin-top: 10px; letter-spacing: .06em; }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    main { grid-template-columns: 1fr; }
+    .form-panel { position: static; }
+    header { padding: 0 24px; }
+    main { padding: 28px 20px 60px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Riyadh <span>Premium</span> Properties</div>
+  <div class="badge">Property Manager</div>
+</header>
+
+<main>
+  <!-- ── FORM PANEL ── -->
+  <aside class="form-panel">
+    <div class="form-header">
+      <h2>Add New Property</h2>
+      <p>Fill in the details and upload images</p>
+    </div>
+    <form id="propForm" novalidate>
+
+      <!-- Image Upload -->
+      <div class="field">
+        <label>Property Images (up to 5)</label>
+        <div class="upload-zone" id="uploadZone">
+          <input type="file" id="imgInput" accept="image/*" multiple />
+          <div class="upload-icon">
+            <svg viewBox="0 0 24 24"><polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/><path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/></svg>
+          </div>
+          <h4>Click or drag images here</h4>
+          <p>JPG, PNG, WEBP — max 5 images</p>
+          <div class="preview-strip" id="previewStrip"></div>
+        </div>
+      </div>
+
+      <!-- Names -->
+      <div class="field-row">
+        <div class="field">
+          <label>Property Name (EN)</label>
+          <input type="text" id="nameEn" placeholder="e.g. Al Nakheel Villa" required />
+        </div>
+        <div class="field field-arabic">
+          <label>اسم العقار (AR)</label>
+          <input type="text" id="nameAr" placeholder="مثال: فيلا النخيل" />
+        </div>
+      </div>
+
+      <!-- Type + Neighborhood -->
+      <div class="field-row">
+        <div class="field">
+          <label>Property Type</label>
+          <select id="propType">
+            <option value="">— Select —</option>
+            <option value="Villa / فيلا">Villa / فيلا</option>
+            <option value="Apartment / شقة">Apartment / شقة</option>
+            <option value="Duplex / دوبلكس">Duplex / دوبلكس</option>
+            <option value="Penthouse">Penthouse</option>
+            <option value="Townhouse">Townhouse</option>
+            <option value="Palace / قصر">Palace / قصر</option>
+            <option value="Land / أرض">Land / أرض</option>
+            <option value="Commercial">Commercial</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Neighborhood</label>
+          <input type="text" id="neighborhood" placeholder="e.g. Al Malqa, Hittin" />
+        </div>
+      </div>
+
+      <!-- Price + Area -->
+      <div class="field-row">
+        <div class="field">
+          <label>Price (SAR)</label>
+          <input type="number" id="price" placeholder="e.g. 4500000" min="0" />
+        </div>
+        <div class="field">
+          <label>Area (m²)</label>
+          <input type="number" id="area" placeholder="e.g. 650" min="0" />
+        </div>
+      </div>
+
+      <!-- Beds + Baths + Floor -->
+      <div class="field-row">
+        <div class="field">
+          <label>Bedrooms</label>
+          <input type="number" id="beds" placeholder="5" min="0" />
+        </div>
+        <div class="field">
+          <label>Bathrooms</label>
+          <input type="number" id="baths" placeholder="4" min="0" />
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label>Floor</label>
+          <input type="number" id="floor" placeholder="Ground = 0" min="0" />
+        </div>
+        <div class="field">
+          <label>Year Built</label>
+          <input type="number" id="year" placeholder="2022" min="1980" max="2030" />
+        </div>
+      </div>
+
+      <!-- Amenities -->
+      <div class="field">
+        <label>Amenities</label>
+        <div class="amenities-grid" id="amenitiesGrid">
+          <!-- injected by JS -->
+        </div>
+      </div>
+
+      <!-- Description -->
+      <div class="field">
+        <label>Description</label>
+        <textarea id="desc" placeholder="Describe the property, location highlights, finishings…"></textarea>
+      </div>
+
+      <button type="submit" class="btn-submit" id="btnSubmit">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+        Add Property to Listing
+      </button>
+      <button type="button" class="btn-cancel-edit" id="btnCancelEdit">✕ Cancel Edit</button>
+    </form>
+  </aside>
+
+  <!-- ── GALLERY PANEL ── -->
+  <section class="gallery-panel">
+    <div class="gallery-header">
+      <h2>Listed Properties</h2>
+      <span class="count-badge" id="countBadge">0 Properties</span>
+    </div>
+    <div id="galleryBody">
+      <div class="empty-state" id="emptyState">
+        <div class="icon">
+          <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </div>
+        <h3>No properties yet</h3>
+        <p>Fill in the form on the left to add your first listing.</p>
+      </div>
+    </div>
+    <div class="cards-grid" id="cardsGrid"></div>
+  </section>
+</main>
+
+<!-- PDF PRINT LAYER (hidden, shown only on print) -->
+<div id="pdfPrintLayer">
+  <div class="pdf-page" id="pdfPage"></div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+  <span id="toastMsg">Property added!</span>
+</div>
+
+<script>
+  // ─── AMENITIES LIST ───────────────────────────────────────────────
+  const AMENITIES = [
+    'Swimming Pool', 'Majlis Room', 'Maid\'s Quarter', 'Driver Room',
+    'Private Garden', 'Roof Terrace', 'Gym / Fitness', 'Home Theater',
+    'Smart Home', 'Central A/C', 'Elevator', 'Underground Parking',
+    'Security 24/7', 'Storage Room', 'Solar Panels', 'Sea / City View'
+  ];
+
+  const grid = document.getElementById('amenitiesGrid');
+  AMENITIES.forEach(a => {
+    const label = document.createElement('label');
+    label.className = 'amenity-check';
+    label.innerHTML = `
+      <input type="checkbox" value="${a}">
+      <span class="box"></span>
+      <span>${a}</span>
+    `;
+    grid.appendChild(label);
+  });
+
+  // ─── IMAGE PREVIEW ────────────────────────────────────────────────
+  let selectedImages = [];
+
+  document.getElementById('imgInput').addEventListener('change', function() {
+    const files = Array.from(this.files).slice(0, 5);
+    selectedImages = [];
+    const strip = document.getElementById('previewStrip');
+    strip.innerHTML = '';
+    let loaded = 0;
+    files.forEach(file => {
+      const reader = new FileReader();
+      reader.onload = e => {
+        selectedImages.push(e.target.result);
+        const img = document.createElement('img');
+        img.src = e.target.result;
+        strip.appendChild(img);
+        loaded++;
+      };
+      reader.readAsDataURL(file);
+    });
+  });
+
+  // ─── PROPERTIES STORE ────────────────────────────────────────────
+  let properties = [];
+  let editingId = null;
+
+  // ─── EDIT MODE ───────────────────────────────────────────────────
+  function enterEditMode(p) {
+    editingId = p.id;
+
+    // Populate form fields
+    document.getElementById('nameEn').value = p.nameEn || '';
+    document.getElementById('nameAr').value  = p.nameAr || '';
+    document.getElementById('propType').value = p.type || '';
+    document.getElementById('neighborhood').value = p.neighborhood || '';
+    document.getElementById('price').value  = p.price || '';
+    document.getElementById('area').value   = p.area || '';
+    document.getElementById('beds').value   = p.beds || '';
+    document.getElementById('baths').value  = p.baths || '';
+    document.getElementById('floor').value  = p.floor !== undefined ? p.floor : '';
+    document.getElementById('year').value   = p.year || '';
+    document.getElementById('desc').value   = p.desc || '';
+
+    // Amenities
+    document.querySelectorAll('#amenitiesGrid input').forEach(cb => {
+      cb.checked = p.amenities.includes(cb.value);
+    });
+
+    // Images preview
+    selectedImages = [...p.images];
+    const strip = document.getElementById('previewStrip');
+    strip.innerHTML = '';
+    p.images.forEach(src => {
+      const img = document.createElement('img');
+      img.src = src;
+      strip.appendChild(img);
+    });
+
+    // UI edit mode
+    const fh = document.querySelector('.form-header');
+    fh.classList.add('edit-mode');
+    fh.querySelector('h2').textContent = 'Edit Property';
+    fh.querySelector('p').textContent = 'Update the details below';
+    const btn = document.getElementById('btnSubmit');
+    btn.classList.add('edit-mode');
+    btn.innerHTML = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg> Update Property`;
+    document.getElementById('btnCancelEdit').classList.add('visible');
+
+    // Scroll to form
+    document.querySelector('.form-panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    showToast(`Editing "${p.nameEn}"`);
+  }
+
+  function cancelEdit() {
+    editingId = null;
+    selectedImages = [];
+    document.getElementById('propForm').reset();
+    document.getElementById('previewStrip').innerHTML = '';
+    document.querySelectorAll('#amenitiesGrid input').forEach(c => c.checked = false);
+    const fh = document.querySelector('.form-header');
+    fh.classList.remove('edit-mode');
+    fh.querySelector('h2').textContent = 'Add New Property';
+    fh.querySelector('p').textContent = 'Fill in the details and upload images';
+    const btn = document.getElementById('btnSubmit');
+    btn.classList.remove('edit-mode');
+    btn.innerHTML = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg> Add Property to Listing`;
+    document.getElementById('btnCancelEdit').classList.remove('visible');
+  }
+
+  document.getElementById('btnCancelEdit').addEventListener('click', cancelEdit);
+
+  // ─── FORM SUBMIT ─────────────────────────────────────────────────
+  document.getElementById('propForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const nameEn = document.getElementById('nameEn').value.trim();
+    if (!nameEn) { alert('Please enter a property name.'); return; }
+
+    const amenities = Array.from(document.querySelectorAll('#amenitiesGrid input:checked')).map(c => c.value);
+
+    if (editingId !== null) {
+      // UPDATE existing
+      const idx = properties.findIndex(p => p.id === editingId);
+      if (idx !== -1) {
+        properties[idx] = {
+          ...properties[idx],
+          nameEn,
+          nameAr:       document.getElementById('nameAr').value.trim(),
+          type:         document.getElementById('propType').value,
+          neighborhood: document.getElementById('neighborhood').value.trim(),
+          price:        parseInt(document.getElementById('price').value) || 0,
+          area:         parseInt(document.getElementById('area').value) || 0,
+          beds:         parseInt(document.getElementById('beds').value) || 0,
+          baths:        parseInt(document.getElementById('baths').value) || 0,
+          floor:        parseInt(document.getElementById('floor').value) || 0,
+          year:         document.getElementById('year').value.trim(),
+          desc:         document.getElementById('desc').value.trim(),
+          amenities,
+          images:       [...selectedImages],
+        };
+      }
+      cancelEdit();
+      renderGallery();
+      showToast(`"${nameEn}" updated successfully!`);
+      return;
+    }
+
+    // ADD new
+    const prop = {
+      id: Date.now(),
+      nameEn,
+      nameAr:       document.getElementById('nameAr').value.trim(),
+      type:         document.getElementById('propType').value,
+      neighborhood: document.getElementById('neighborhood').value.trim(),
+      price:        parseInt(document.getElementById('price').value) || 0,
+      area:         parseInt(document.getElementById('area').value) || 0,
+      beds:         parseInt(document.getElementById('beds').value) || 0,
+      baths:        parseInt(document.getElementById('baths').value) || 0,
+      floor:        parseInt(document.getElementById('floor').value) || 0,
+      year:         document.getElementById('year').value.trim(),
+      desc:         document.getElementById('desc').value.trim(),
+      amenities,
+      images:       [...selectedImages],
+      addedAt:      new Date().toLocaleDateString('en-SA', { day:'numeric', month:'short', year:'numeric' })
+    };
+
+    properties.unshift(prop);
+    renderGallery();
+    this.reset();
+    document.getElementById('previewStrip').innerHTML = '';
+    selectedImages = [];
+    document.querySelectorAll('#amenitiesGrid input').forEach(c => c.checked = false);
+    showToast(`"${nameEn}" added successfully!`);
+  });
+
+  // ─── FORMAT SAR ───────────────────────────────────────────────────
+  function formatSAR(n) {
+    if (!n) return 'Price on request';
+    return 'SAR ' + n.toLocaleString('en-SA');
+  }
+
+  // ─── RENDER GALLERY ───────────────────────────────────────────────
+  function renderGallery() {
+    const grid = document.getElementById('cardsGrid');
+    const empty = document.getElementById('emptyState');
+    document.getElementById('countBadge').textContent =
+      properties.length + ' Propert' + (properties.length === 1 ? 'y' : 'ies');
+
+    if (properties.length === 0) {
+      empty.style.display = '';
+      grid.innerHTML = '';
+      return;
+    }
+    empty.style.display = 'none';
+    grid.innerHTML = properties.map(p => buildCard(p)).join('');
+
+    // Init carousels
+    document.querySelectorAll('.carousel[data-id]').forEach(c => initCarousel(c));
+
+    // Delete
+    document.querySelectorAll('.btn-delete').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = parseInt(btn.dataset.id);
+        if (editingId === id) cancelEdit();
+        properties = properties.filter(p => p.id !== id);
+        renderGallery();
+        showToast('Property removed.');
+      });
+    });
+
+    // Edit
+    document.querySelectorAll('.btn-edit').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = parseInt(btn.dataset.id);
+        const p = properties.find(x => x.id === id);
+        if (p) enterEditMode(p);
+      });
+    });
+
+    // PDF
+    document.querySelectorAll('.btn-pdf').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = parseInt(btn.dataset.id);
+        const p = properties.find(x => x.id === id);
+        if (p) exportPDF(p);
+      });
+    });
+  }
+
+  function buildCard(p) {
+    const imgs = p.images.length
+      ? p.images.map(src => `<img src="${src}" alt="property" loading="lazy" />`).join('')
+      : '';
+    const dotsHtml = p.images.length > 1
+      ? `<div class="carousel-dots">${p.images.map((_, i) => `<span class="${i===0?'active':''}" data-idx="${i}"></span>`).join('')}</div>`
+      : '';
+    const navBtns = p.images.length > 1 ? `
+      <button class="carousel-btn prev" aria-label="Previous">
+        <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <button class="carousel-btn next" aria-label="Next">
+        <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>` : '';
+    const noImg = !p.images.length ? `
+      <div class="carousel-no-img">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        No images uploaded
+      </div>` : '';
+    const imgCount = p.images.length > 1 ? `<div class="img-count">📷 ${p.images.length}</div>` : '';
+    const amenityTags = p.amenities.slice(0, 6).map(a => `<span class="amenity-tag">${a}</span>`).join('');
+    const extraAmenities = p.amenities.length > 6 ? `<span class="amenity-tag">+${p.amenities.length-6} more</span>` : '';
+    const descHtml = p.desc ? `<p class="card-desc">${escHtml(p.desc)}</p>` : '';
+
+    return `
+    <div class="prop-card">
+      <div class="carousel" data-id="${p.id}" data-count="${p.images.length}">
+        ${p.type ? `<div class="prop-type-badge">${escHtml(p.type)}</div>` : ''}
+        <div class="carousel-slides">${imgs}${noImg}</div>
+        ${navBtns}
+        ${dotsHtml}
+        ${imgCount}
+      </div>
+      <div class="card-body">
+        <div class="card-title">${escHtml(p.nameEn)}</div>
+        ${p.nameAr ? `<div class="card-title-ar">${escHtml(p.nameAr)}</div>` : ''}
+        ${p.neighborhood ? `<div class="card-location">
+          <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          ${escHtml(p.neighborhood)}, Riyadh
+        </div>` : ''}
+        <div class="card-price">${formatSAR(p.price)} <span>/ total</span></div>
+        <div class="card-stats">
+          <div class="stat">
+            <span class="stat-val">${p.beds || '—'}</span>
+            <span class="stat-label">Beds</span>
+          </div>
+          <div class="stat">
+            <span class="stat-val">${p.baths || '—'}</span>
+            <span class="stat-label">Baths</span>
+          </div>
+          <div class="stat">
+            <span class="stat-val">${p.area ? p.area.toLocaleString() + ' m²' : '—'}</span>
+            <span class="stat-label">Area</span>
+          </div>
+        </div>
+        ${p.amenities.length ? `<div class="card-amenities">${amenityTags}${extraAmenities}</div>` : ''}
+        ${descHtml}
+        <div class="card-footer">
+          <div class="card-meta">
+            ${p.floor !== undefined && p.floor !== null ? `Floor <strong>${p.floor === 0 ? 'Ground' : p.floor}</strong> &nbsp;` : ''}
+            ${p.year ? `Built <strong>${p.year}</strong>` : ''}
+            <br/>Added <strong>${p.addedAt}</strong>
+          </div>
+          <div class="card-actions">
+            <button class="btn-edit" data-id="${p.id}">
+              <svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+              Edit
+            </button>
+            <button class="btn-pdf" data-id="${p.id}">
+              <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+              PDF
+            </button>
+            <button class="btn-delete" data-id="${p.id}">
+              <svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+              Remove
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>`;
+  }
+
+  // ─── CAROUSEL INIT ────────────────────────────────────────────────
+  function initCarousel(el) {
+    const count = parseInt(el.dataset.count);
+    if (count <= 1) return;
+    const slides = el.querySelector('.carousel-slides');
+    const dots = el.querySelectorAll('.carousel-dots span');
+    const prev = el.querySelector('.carousel-btn.prev');
+    const next = el.querySelector('.carousel-btn.next');
+    let cur = 0;
+
+    function go(n) {
+      cur = (n + count) % count;
+      slides.style.transform = `translateX(-${cur * 100}%)`;
+      dots.forEach((d, i) => d.classList.toggle('active', i === cur));
+    }
+    prev && prev.addEventListener('click', () => go(cur - 1));
+    next && next.addEventListener('click', () => go(cur + 1));
+    dots.forEach(d => d.addEventListener('click', () => go(parseInt(d.dataset.idx))));
+  }
+
+  // ─── PDF EXPORT (jsPDF + html2canvas) ────────────────────────────
+  async function exportPDF(p) {
+    const refNo = 'RPP-' + String(p.id).slice(-6);
+    const today = new Date().toLocaleDateString('en-SA', { day:'numeric', month:'long', year:'numeric' });
+    const heroImg = p.images.length
+      ? `<img class="pdf-hero" src="${p.images[0]}" alt="property" crossorigin="anonymous" />`
+      : `<div class="pdf-hero-placeholder">No image available</div>`;
+    const amenityTagsHtml = p.amenities.map(a => `<span class="pdf-amenity">${escHtml(a)}</span>`).join('');
+
+    // Build HTML into the off-screen layer
+    document.getElementById('pdfPage').innerHTML = `
+      <div class="pdf-header">
+        <div>
+          <div class="pdf-logo">Riyadh <span>Premium</span> Properties</div>
+          <div class="pdf-tagline">Luxury Real Estate — Riyadh, Saudi Arabia</div>
+        </div>
+        <div class="pdf-ref">Ref: ${refNo}<br/>Date: ${today}</div>
+      </div>
+      ${heroImg}
+      <div class="pdf-body">
+        ${p.type ? `<div class="pdf-type-pill">${escHtml(p.type)}</div>` : ''}
+        <div class="pdf-name">${escHtml(p.nameEn)}</div>
+        ${p.nameAr ? `<div class="pdf-name-ar">${escHtml(p.nameAr)}</div>` : ''}
+        ${p.neighborhood ? `<div class="pdf-location">📍 ${escHtml(p.neighborhood)}, Riyadh — Saudi Arabia</div>` : ''}
+        <div class="pdf-price">${formatSAR(p.price)} <span>/ total asking price</span></div>
+        <div class="pdf-stats">
+          <div class="pdf-stat"><span class="pdf-stat-val">${p.beds||'—'}</span><span class="pdf-stat-label">Bedrooms</span></div>
+          <div class="pdf-stat"><span class="pdf-stat-val">${p.baths||'—'}</span><span class="pdf-stat-label">Bathrooms</span></div>
+          <div class="pdf-stat"><span class="pdf-stat-val">${p.area ? p.area.toLocaleString()+' m²':'—'}</span><span class="pdf-stat-label">Area</span></div>
+          <div class="pdf-stat"><span class="pdf-stat-val">${p.floor===0?'Ground':(p.floor||'—')}</span><span class="pdf-stat-label">Floor</span></div>
+        </div>
+        ${p.amenities.length ? `<div class="pdf-section-title">Features & Amenities</div><div class="pdf-amenities">${amenityTagsHtml}</div>` : ''}
+        ${p.desc ? `<div class="pdf-section-title">Property Description</div><div class="pdf-desc">${escHtml(p.desc)}</div>` : ''}
+        <div class="pdf-footer">
+          <span>Listed: ${p.addedAt||today}${p.year?' · Built '+p.year:''}</span>
+          <span>Riyadh Premium Properties · Vision 2030 Partner</span>
+        </div>
+        <div class="pdf-watermark">RIYADH PREMIUM PROPERTIES — CONFIDENTIAL LISTING DOCUMENT</div>
+      </div>
+    `;
+
+    // Show toast while generating
+    showToast('Generating PDF…');
+
+    // Wait for images to load
+    const layer = document.getElementById('pdfPrintLayer');
+    await new Promise(r => setTimeout(r, 300));
+
+    try {
+      const canvas = await html2canvas(layer, {
+        scale: 2,
+        useCORS: true,
+        allowTaint: true,
+        backgroundColor: '#ffffff',
+        width: 794,
+        windowWidth: 794
+      });
+
+      const { jsPDF } = window.jspdf;
+      const pdf = new jsPDF({ unit: 'px', format: 'a4', orientation: 'portrait' });
+
+      const pdfW = pdf.internal.pageSize.getWidth();
+      const pdfH = pdf.internal.pageSize.getHeight();
+      const imgW = pdfW;
+      const imgH = (canvas.height * pdfW) / canvas.width;
+
+      const imgData = canvas.toDataURL('image/jpeg', 0.95);
+
+      // If content taller than one page, scale to fit; otherwise place as-is
+      if (imgH <= pdfH) {
+        pdf.addImage(imgData, 'JPEG', 0, 0, imgW, imgH);
+      } else {
+        // Multi-page: slice canvas into page-height chunks
+        const pageCanvas = document.createElement('canvas');
+        const pageCtx = pageCanvas.getContext('2d');
+        const scale = 2;
+        const pageHeightPx = Math.floor((pdfH / pdfW) * canvas.width);
+
+        let yOffset = 0;
+        let first = true;
+        while (yOffset < canvas.height) {
+          const sliceH = Math.min(pageHeightPx, canvas.height - yOffset);
+          pageCanvas.width  = canvas.width;
+          pageCanvas.height = sliceH;
+          pageCtx.drawImage(canvas, 0, yOffset, canvas.width, sliceH, 0, 0, canvas.width, sliceH);
+          const sliceData = pageCanvas.toDataURL('image/jpeg', 0.95);
+          const sliceImgH = (sliceH / canvas.width) * pdfW;
+          if (!first) pdf.addPage();
+          pdf.addImage(sliceData, 'JPEG', 0, 0, pdfW, sliceImgH);
+          yOffset += sliceH;
+          first = false;
+        }
+      }
+
+      const safeName = p.nameEn.replace(/[^a-z0-9]/gi, '-').toLowerCase();
+      pdf.save(`${refNo}-${safeName}.pdf`);
+      showToast(`PDF downloaded: ${refNo}`);
+    } catch (err) {
+      console.error(err);
+      showToast('PDF generation failed. Try again.');
+    }
+  }
+
+  // ─── TOAST ────────────────────────────────────────────────────────
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    document.getElementById('toastMsg').textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 3000);
+  }
+
+  // ─── ESCAPE HTML ─────────────────────────────────────────────────
+  function escHtml(s) {
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+</script>
+</body>
+</html>

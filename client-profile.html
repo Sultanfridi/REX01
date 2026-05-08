@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mohammed Al-Saud — Riyadh Premium Properties</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+  --g50:#f0faf0;
+  --g100:#dcf0dc;
+  --g200:#b8ddb9;
+  --g300:#8ec98f;
+  --g400:#5fb562;
+  --g500:#3d9b42;
+  --g600:#2d7a31;
+  --g700:#1e5a22;
+  --mint:#e8f5e9;
+  --mint2:#d0ebd1;
+  --white:#ffffff;
+  --gray50:#fafafa;
+  --gray100:#f5f5f5;
+  --gray200:#eeeeee;
+  --gray300:#e0e0e0;
+  --gray400:#bdbdbd;
+  --gray500:#9e9e9e;
+  --gray600:#757575;
+  --gray700:#545454;
+  --gray800:#333333;
+  --gray900:#1a1a1a;
+  --radius-xl:28px;
+  --radius-lg:20px;
+  --radius-md:14px;
+  --radius-sm:10px;
+  --radius-pill:999px;
+  --shadow-xs:0 1px 4px rgba(0,0,0,0.06);
+  --shadow-sm:0 2px 10px rgba(45,122,49,0.08);
+  --shadow-md:0 4px 20px rgba(45,122,49,0.12);
+  --shadow-lg:0 12px 40px rgba(45,122,49,0.16);
+}
+
+body{
+  font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+  background:var(--gray50);
+  color:var(--gray900);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+
+.page{max-width:1240px;margin:0 auto;padding:2rem 2rem 5rem}
+
+/* ── Nav ── */
+.nav{
+  display:flex;align-items:center;justify-content:space-between;
+  background:var(--white);border-radius:var(--radius-lg);
+  padding:1rem 1.5rem;margin-bottom:1.5rem;
+  border:1px solid var(--gray200);box-shadow:var(--shadow-xs);
+}
+.nav-brand{display:flex;align-items:center;gap:.75rem}
+.nav-logo{
+  width:40px;height:40px;background:var(--mint);
+  border:1px solid var(--g200);border-radius:var(--radius-sm);
+  display:flex;align-items:center;justify-content:center;font-size:1.25rem;
+}
+.nav-name{font-weight:700;font-size:.9375rem;color:var(--gray900)}
+.nav-sub{font-size:.75rem;color:var(--gray500)}
+
+/* ── Back button ── */
+.back-btn{
+  display:inline-flex;align-items:center;gap:.5rem;
+  padding:.625rem 1.125rem;
+  background:var(--white);border:1px solid var(--gray200);
+  border-radius:var(--radius-pill);
+  font-size:.875rem;font-weight:600;color:var(--gray700);
+  text-decoration:none;font-family:inherit;
+  box-shadow:var(--shadow-xs);
+  transition:.2s;margin-bottom:1.5rem;cursor:pointer;
+}
+.back-btn:hover{background:var(--mint);border-color:var(--g300);color:var(--g700)}
+.back-btn svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2.5}
+
+/* ── Hero / Client Header ── */
+.hero{
+  background:var(--white);
+  border-radius:var(--radius-xl);
+  padding:2.75rem 3rem;
+  margin-bottom:1.5rem;
+  border:1px solid var(--gray200);
+  box-shadow:var(--shadow-sm);
+  position:relative;overflow:hidden;
+}
+.hero-orb1{
+  position:absolute;top:-70px;right:-70px;
+  width:240px;height:240px;background:var(--mint);border-radius:50%;
+}
+.hero-orb2{
+  position:absolute;bottom:-30px;right:240px;
+  width:100px;height:100px;background:var(--g50);border-radius:50%;
+}
+.hero-inner{position:relative;z-index:1;display:flex;align-items:flex-start;gap:2rem}
+
+/* Avatar */
+.avatar-xl{
+  width:88px;height:88px;border-radius:50%;
+  background:var(--mint);border:3px solid var(--mint2);
+  display:flex;align-items:center;justify-content:center;
+  font-size:2rem;font-weight:800;color:var(--g700);
+  flex-shrink:0;letter-spacing:-.01em;
+}
+
+.hero-text{flex:1;min-width:0}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:var(--mint);color:var(--g600);
+  border:1px solid var(--g200);border-radius:var(--radius-pill);
+  padding:.3rem .875rem;font-size:.6875rem;font-weight:600;
+  letter-spacing:.05em;text-transform:uppercase;margin-bottom:1rem;
+}
+.hero-eyebrow span{width:6px;height:6px;background:var(--g500);border-radius:50%}
+.hero-name{
+  font-size:2.5rem;font-weight:800;color:var(--gray900);
+  letter-spacing:-.04em;line-height:1.1;margin-bottom:.625rem;
+}
+.hero-name .green{color:var(--g500)}
+
+.meta-row{display:flex;flex-wrap:wrap;gap:.625rem;margin-bottom:1.25rem}
+.meta-pill{
+  display:inline-flex;align-items:center;gap:.4rem;
+  padding:.35rem .875rem;
+  border:1px solid var(--gray200);border-radius:var(--radius-pill);
+  font-size:.8125rem;color:var(--gray700);background:var(--gray50);
+}
+.meta-pill svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2;color:var(--g400)}
+.tier-hero{
+  background:var(--mint);color:var(--g700);
+  border:1px solid var(--g200);font-weight:600;
+}
+
+.hero-actions{display:flex;gap:.625rem;margin-top:1.5rem;flex-wrap:wrap}
+.btn-outline{
+  display:inline-flex;align-items:center;gap:.4rem;
+  padding:.5rem 1.125rem;font-size:.8125rem;font-weight:600;
+  border:1px solid var(--gray300);border-radius:var(--radius-pill);
+  background:var(--white);color:var(--gray700);cursor:pointer;font-family:inherit;transition:.2s;
+}
+.btn-outline:hover{background:var(--gray100)}
+.btn-outline svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2}
+.btn-green{
+  display:inline-flex;align-items:center;gap:.4rem;
+  padding:.5rem 1.125rem;font-size:.8125rem;font-weight:600;
+  border:none;border-radius:var(--radius-pill);
+  background:var(--g500);color:var(--white);cursor:pointer;font-family:inherit;transition:.2s;
+}
+.btn-green:hover{background:var(--g600)}
+.btn-green svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2}
+
+/* Hero stats */
+.hero-stats{
+  display:flex;gap:2.5rem;
+  margin-top:2rem;padding-top:2rem;
+  border-top:1px solid var(--gray100);
+}
+.hstat-val{font-size:1.875rem;font-weight:800;color:var(--gray900);letter-spacing:-.03em;line-height:1}
+.hstat-val em{color:var(--g500);font-style:normal}
+.hstat-lbl{font-size:.75rem;color:var(--gray500);font-weight:500;margin-top:.25rem}
+
+/* ── Stats Cards ── */
+.stats-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:1.25rem;margin-bottom:1.75rem;
+}
+.stat-card{
+  background:var(--white);border-radius:var(--radius-lg);
+  padding:1.75rem 2rem;border:1px solid var(--gray200);
+  box-shadow:var(--shadow-xs);position:relative;overflow:hidden;
+  transition:.25s;
+}
+.stat-card::before{
+  content:'';position:absolute;top:0;left:0;
+  width:4px;height:100%;background:var(--g400);border-radius:0 2px 2px 0;
+}
+.stat-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md)}
+.stat-icon{
+  width:42px;height:42px;border-radius:var(--radius-sm);
+  background:var(--mint);border:1px solid var(--g200);
+  display:flex;align-items:center;justify-content:center;margin-bottom:1rem;
+}
+.stat-icon svg{width:18px;height:18px;stroke:var(--g600);fill:none;stroke-width:2}
+.stat-val{font-size:2.25rem;font-weight:800;color:var(--g600);letter-spacing:-.03em;line-height:1;margin-bottom:.25rem}
+.stat-lbl{font-size:.875rem;color:var(--gray600);font-weight:500}
+
+/* ── Section header ── */
+.section-head{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:1.25rem;flex-wrap:wrap;gap:1rem;
+}
+.section-title{
+  font-size:1.75rem;font-weight:800;color:var(--gray900);letter-spacing:-.03em;
+}
+.section-title .green{color:var(--g500)}
+.view-all{
+  display:inline-flex;align-items:center;gap:.4rem;
+  padding:.5rem 1.125rem;font-size:.8125rem;font-weight:600;
+  border:1px solid var(--g200);border-radius:var(--radius-pill);
+  background:var(--mint);color:var(--g700);cursor:pointer;font-family:inherit;transition:.2s;
+  text-decoration:none;
+}
+.view-all:hover{background:var(--g500);color:var(--white);border-color:var(--g500)}
+
+/* ── Properties Grid ── */
+.props-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(370px,1fr));
+  gap:1.25rem;
+}
+.prop-card{
+  background:var(--white);border-radius:var(--radius-lg);
+  border:1px solid var(--gray200);box-shadow:var(--shadow-xs);
+  overflow:hidden;text-decoration:none;color:inherit;display:block;
+  transition:.25s;
+}
+.prop-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);border-color:var(--g200)}
+
+/* Property image area */
+.prop-img{
+  width:100%;height:220px;position:relative;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+}
+.prop-img .prop-icon{font-size:4rem;opacity:.35}
+
+/* Gradient image placeholders — matching the eco palette */
+.gi-1{background:linear-gradient(135deg,#c8e6c9 0%,#a5d6a7 100%)}
+.gi-2{background:linear-gradient(135deg,#b2dfdb 0%,#80cbc4 100%)}
+.gi-3{background:linear-gradient(135deg,#dcedc8 0%,#aed581 100%)}
+.gi-4{background:linear-gradient(135deg,#b3e5fc 0%,#81d4fa 100%)}
+.gi-5{background:linear-gradient(135deg,#d1c4e9 0%,#b39ddb 100%)}
+
+.prop-status{
+  position:absolute;top:1rem;left:1rem;
+  display:flex;align-items:center;gap:.375rem;
+  padding:.375rem .875rem;border-radius:var(--radius-pill);
+  font-size:.6875rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
+  backdrop-filter:blur(12px);
+}
+.status-sale{background:rgba(61,155,66,.92);color:var(--white)}
+.status-rent{background:rgba(255,255,255,.9);color:var(--g700);border:1px solid var(--g200)}
+
+.prop-tag{
+  position:absolute;bottom:1rem;right:1rem;
+  background:rgba(255,255,255,.85);backdrop-filter:blur(8px);
+  border:1px solid rgba(255,255,255,.6);
+  border-radius:var(--radius-pill);padding:.3rem .75rem;
+  font-size:.6875rem;font-weight:600;color:var(--gray700);
+}
+
+.prop-body{padding:1.5rem}
+.prop-type-row{display:flex;align-items:center;gap:.5rem;margin-bottom:.625rem;flex-wrap:wrap}
+.prop-type{
+  display:inline-flex;align-items:center;gap:.3rem;
+  padding:.25rem .75rem;border-radius:var(--radius-pill);
+  font-size:.6875rem;font-weight:600;letter-spacing:.03em;
+  background:var(--mint);color:var(--g700);border:1px solid var(--g200);
+}
+.prop-neighborhood{
+  font-size:.6875rem;color:var(--gray500);font-weight:500;
+  display:flex;align-items:center;gap:.25rem;margin-left:auto;
+}
+.prop-neighborhood svg{width:11px;height:11px;stroke:currentColor;fill:none;stroke-width:2}
+
+.prop-name{
+  font-size:1.125rem;font-weight:700;color:var(--gray900);
+  letter-spacing:-.015em;margin-bottom:.375rem;line-height:1.3;
+}
+.prop-loc{
+  font-size:.8125rem;color:var(--gray500);
+  display:flex;align-items:center;gap:.375rem;margin-bottom:1rem;
+}
+.prop-loc svg{width:12px;height:12px;stroke:var(--g400);fill:none;stroke-width:2;flex-shrink:0}
+
+.prop-price{
+  font-size:1.625rem;font-weight:800;color:var(--g600);
+  letter-spacing:-.03em;margin-bottom:1.125rem;
+}
+.prop-price span{font-size:.875rem;font-weight:500;color:var(--gray500)}
+
+.prop-features{
+  display:flex;flex-wrap:wrap;gap:.625rem;
+  padding-top:1rem;border-top:1px solid var(--gray100);
+}
+.prop-feat{
+  display:flex;align-items:center;gap:.375rem;
+  font-size:.8125rem;color:var(--gray700);font-weight:500;
+  background:var(--gray50);border:1px solid var(--gray200);
+  border-radius:var(--radius-pill);padding:.3rem .75rem;
+}
+.prop-feat svg{width:12px;height:12px;stroke:var(--g500);fill:none;stroke-width:2}
+
+/* Card footer */
+.prop-footer{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1rem 1.5rem;border-top:1px solid var(--gray100);
+  background:var(--gray50);
+}
+.prop-footer-label{font-size:.75rem;color:var(--gray500)}
+.prop-footer-label strong{color:var(--gray700);font-weight:600}
+.arrow-circle{
+  width:30px;height:30px;border-radius:50%;
+  background:var(--mint);border:1px solid var(--g200);
+  display:flex;align-items:center;justify-content:center;
+  font-size:.75rem;color:var(--g700);transition:.2s;
+}
+.prop-card:hover .arrow-circle{background:var(--g500);border-color:var(--g500);color:var(--white)}
+
+/* Responsive */
+@media(max-width:900px){
+  .props-grid{grid-template-columns:1fr}
+  .hero{padding:2rem}
+  .hero-inner{flex-direction:column}
+  .hero-name{font-size:2rem}
+  .hero-stats{gap:1.5rem;flex-wrap:wrap}
+}
+@media(max-width:600px){
+  .page{padding:1rem 1rem 3rem}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .nav .nav-sub{display:none}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- Nav -->
+  <nav class="nav">
+    <div class="nav-brand">
+      <div class="nav-logo">🏙️</div>
+      <div>
+        <div class="nav-name">Riyadh Premium Properties</div>
+        <div class="nav-sub">Client Management Portal</div>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:.75rem">
+      <button class="btn-outline">
+        <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Export Report
+      </button>
+      <button class="btn-green">
+        <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Add Property
+      </button>
+    </div>
+  </nav>
+
+  <!-- Back -->
+  <a href="clients-list.html" class="back-btn">
+    <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+    Back to Clients
+  </a>
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-orb1"></div>
+    <div class="hero-orb2"></div>
+    <div class="hero-inner">
+      <div class="avatar-xl">MA</div>
+      <div class="hero-text">
+        <div class="hero-eyebrow"><span></span>VIP Client Profile</div>
+        <h1 class="hero-name">Mohammed <span class="green">Al-Saud</span></h1>
+        <div class="meta-row">
+          <span class="meta-pill tier-hero">⭐ VIP Client</span>
+          <span class="meta-pill">
+            <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.62 3.38 2 2 0 0 1 3.6 1.21h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.81a16 16 0 0 0 6.29 6.29l.95-.95a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            +966 50 123 4567
+          </span>
+          <span class="meta-pill">
+            <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            m.alsaud@rpp.sa
+          </span>
+          <span class="meta-pill">
+            <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Al Olaya, Riyadh
+          </span>
+          <span class="meta-pill">
+            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            Client since Jan 2022
+          </span>
+        </div>
+        <div class="hero-actions">
+          <button class="btn-outline">
+            <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            Send Message
+          </button>
+          <button class="btn-outline">
+            <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12"/></svg>
+            Call Client
+          </button>
+          <button class="btn-green">
+            <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Add Property
+          </button>
+        </div>
+        <div class="hero-stats">
+          <div>
+            <div class="hstat-val">5</div>
+            <div class="hstat-lbl">Total Properties</div>
+          </div>
+          <div>
+            <div class="hstat-val">45<em>M</em></div>
+            <div class="hstat-lbl">Portfolio Value (SAR)</div>
+          </div>
+          <div>
+            <div class="hstat-val">3</div>
+            <div class="hstat-lbl">For Sale</div>
+          </div>
+          <div>
+            <div class="hstat-val">2</div>
+            <div class="hstat-lbl">For Rent</div>
+          </div>
+          <div>
+            <div class="hstat-val">⭐ 5.0</div>
+            <div class="hstat-lbl">Client Rating</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stat Cards -->
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-icon">
+        <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      </div>
+      <div class="stat-val">5</div>
+      <div class="stat-lbl">Total Properties</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">
+        <svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+      </div>
+      <div class="stat-val">45M</div>
+      <div class="stat-lbl">Portfolio Value (SAR)</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">
+        <svg viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+      </div>
+      <div class="stat-val">3</div>
+      <div class="stat-lbl">Listed for Sale</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">
+        <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      </div>
+      <div class="stat-val">2</div>
+      <div class="stat-lbl">Listed for Rent</div>
+    </div>
+  </div>
+
+  <!-- Properties -->
+  <div class="section-head">
+    <h2 class="section-title">Properties <span class="green">Portfolio</span></h2>
+    <a href="#" class="view-all">View all ↗</a>
+  </div>
+
+  <div class="props-grid">
+
+    <!-- Property 1 -->
+    <a href="property-details.html" class="prop-card">
+      <div class="prop-img gi-1">
+        <span class="prop-icon">🏛️</span>
+        <span class="prop-status status-sale">For Sale</span>
+        <span class="prop-tag">Al Nakheel</span>
+      </div>
+      <div class="prop-body">
+        <div class="prop-type-row">
+          <span class="prop-type">Villa · فيلا</span>
+          <span class="prop-neighborhood">
+            <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Al Nakheel, Riyadh
+          </span>
+        </div>
+        <h3 class="prop-name">Luxury Modern Villa in Al Nakheel</h3>
+        <p class="prop-loc">
+          <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Al Nakheel District, Riyadh
+        </p>
+        <div class="prop-price">18,750,000 <span>SAR</span></div>
+        <div class="prop-features">
+          <span class="prop-feat">
+            <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+            5 Beds
+          </span>
+          <span class="prop-feat">
+            <svg viewBox="0 0 24 24"><path d="M7 11V7a5 5 0 0 1 10 0v4"/><rect x="2" y="11" width="20" height="11" rx="2" ry="2"/></svg>
+            4.5 Baths
+          </span>
+          <span class="prop-feat">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
+            450 m²
+          </span>
+          <span class="prop-feat">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            Majlis · مجلس
+          </span>
+        </div>
+      </div>
+      <div class="prop-footer">
+        <div class="prop-footer-label">Listed: <strong>2 months ago</strong></div>
+        <div class="arrow-circle">↗</div>
+      </div>
+    </a>
+
+    <!-- Property 2 -->
+    <a href="property-details.html" class="prop-card">
+      <div class="prop-img gi-2">
+        <span class="prop-icon">🏢</span>
+        <span class="prop-status status-rent">For Rent</span>
+        <span class="prop-tag">Diplomatic Quarter</span>
+      </div>
+      <div class="prop-body">
+        <div class="prop-type-row">
+          <span class="prop-type">Apartment · شقة</span>
+          <span class="prop-neighborhood">
+            <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            DQ, Riyadh
+          </span>
+        </div>
+        <h3 class="prop-name">Elegant Apartment in Diplomatic Quarter</h3>
+        <p class="prop-loc">
+          <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Diplomatic Quarter, Riyadh
+        </p>
+        <div class="prop-price">85,000 <span>SAR / year</span></div>
+        <div class="prop-features">
+          <span class="prop-feat">
+            <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+            3 Beds
+          </span>
+          <span class="prop-feat">
+            <svg viewBox="0 0 24 24"><path d="M7 11V7a5 5 0 0 1 10 0v4"/><rect x="2" y="11" width="20" height="11" rx="2" ry="2"/></svg>
+            2 Baths
+          </span>
+          <span class="prop-feat">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
+            180 m²
+          </span>
+          <span class="prop-feat">
+            <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+            Maid's Rm
+          </span>
+        </div>
+      </div>
+      <div class="prop-footer">
+        <div class="prop-footer-label">Listed: <strong>3 weeks ago</strong></div>
+        <div class="arrow-circle">↗</div>
+      </div>
+    </a>
+
+    <!-- Property 3 -->
+    <a href="property-details.html" class="prop-card">
+      <div class="prop-img gi-3">
+        <span class="prop-icon">🏗️</span>
+        <span class="prop-status status-sale">For Sale</span>
+        <span class="prop-tag">KAFD</span>
+      </div>
+      <div class="prop-body">
+        <div class="prop-type-row">
+          <span class="prop-type">Office · مكتب</span>
+          <span class="prop-neighborhood">
+            <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            KAFD, Riyadh
+          </span>
+        </div>
+        <h3 class="prop-name">Modern Office Space in KAFD</h3>
+        <p class="prop-loc">
+          <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          King Abdullah Financial District, Riyadh
+        </p>
+        <div class="prop-price">12,500,000 <span>SAR</span></div>
+        <div class="prop-features">
+          <span class="prop-feat">
+            <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+            Office
+          </span>
+          <span class="prop-feat">
+            <svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13" rx="2"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+            10 Parking
+          </span>
+          <span class="prop-feat">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
+            320 m²
+          </span>
+        </div>
+      </div>
+      <div class="prop-footer">
+        <div class="prop-footer-label">Listed: <strong>5 months ago</strong></div>
+        <div class="arrow-circle">↗</div>
+      </div>
+    </a>
+
+    <!-- Property 4 -->
+    <a href="property-details.html" class="prop-card">
+      <div class="prop-img gi-4">
+        <span class="prop-icon">🏊</span>
+        <span class="prop-status status-sale">For Sale</span>
+        <span class="prop-tag">Al Olaya</span>
+      </div>
+      <div class="prop-body">
+        <div class="prop-type-row">
+          <span class="prop-type">Villa · فيلا</span>
+          <span class="prop-neighborhood">
+            <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Al Olaya, Riyadh
+          </span>
+        </div>
+        <h3 class="prop-name">Spacious Villa with Pool in Al Olaya</h3>
+        <p class="prop-loc">
+          <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Al Olaya District, Riyadh
+        </p>
+        <div class="prop-price">9,200,000 <span>SAR</span></div>
+        <div class="prop-features">
+          <span class="prop-feat">
+            <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+            4 Beds
+          </span>
+          <span class="prop-feat">
+            <svg viewBox="0 0 24 24"><path d="M7 11V7a5 5 0 0 1 10 0v4"/><rect x="2" y="11" width="20" height="11" rx="2" ry="2"/></svg>
+            3 Baths
+          </span>
+          <span class="prop-feat">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
+            380 m²
+          </span>
+          <span class="prop-feat">
+            <svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+            Private Pool
+          </span>
+        </div>
+      </div>
+      <div class="prop-footer">
+        <div class="prop-footer-label">Listed: <strong>1 month ago</strong></div>
+        <div class="arrow-circle">↗</div>
+      </div>
+    </a>
+
+    <!-- Property 5 -->
+    <a href="property-details.html" class="prop-card">
+      <div class="prop-img gi-5">
+        <span class="prop-icon">🌇</span>
+        <span class="prop-status status-rent">For Rent</span>
+        <span class="prop-tag">Kingdom Centre</span>
+      </div>
+      <div class="prop-body">
+        <div class="prop-type-row">
+          <span class="prop-type">Penthouse · بنتهاوس</span>
+          <span class="prop-neighborhood">
+            <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            King Fahd Rd
+          </span>
+        </div>
+        <h3 class="prop-name">Luxury Penthouse in Kingdom Centre</h3>
+        <p class="prop-loc">
+          <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Kingdom Centre Tower, Riyadh
+        </p>
+        <div class="prop-price">180,000 <span>SAR / year</span></div>
+        <div class="prop-features">
+          <span class="prop-feat">
+            <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+            4 Beds
+          </span>
+          <span class="prop-feat">
+            <svg viewBox="0 0 24 24"><path d="M7 11V7a5 5 0 0 1 10 0v4"/><rect x="2" y="11" width="20" height="11" rx="2" ry="2"/></svg>
+            3.5 Baths
+          </span>
+          <span class="prop-feat">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
+            280 m²
+          </span>
+          <span class="prop-feat">
+            <svg viewBox="0 0 24 24"><polyline points="23 7 13.5 15.5 8.5 10.5 1 18"/></svg>
+            City View
+          </span>
+        </div>
+      </div>
+      <div class="prop-footer">
+        <div class="prop-footer-label">Listed: <strong>6 weeks ago</strong></div>
+        <div class="arrow-circle">↗</div>
+      </div>
+    </a>
+
+  </div>
+</div>
+</body>
+</html>
