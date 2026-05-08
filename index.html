@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Riyadh Premium Properties — Command Center</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&family=Noto+Kufi+Arabic:wght@400;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --green:       #3d9b42;
+    --green-dark:  #2e7a32;
+    --green-deep:  #1b5e20;
+    --green-light: #e8f5e9;
+    --green-mid:   #c8e6c9;
+    --accent:      #f9a825;
+    --accent-soft: #fff8e1;
+    --ink:         #1a2b1b;
+    --ink-soft:    #3d4f3e;
+    --muted:       #7a9178;
+    --surface:     #f4faf4;
+    --white:       #ffffff;
+    --border:      #d0e8d1;
+    --radius:      18px;
+    --radius-sm:   10px;
+    --font-display:'Cormorant Garamond', serif;
+    --font-body:   'DM Sans', sans-serif;
+    --font-arabic: 'Noto Kufi Arabic', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--surface);
+    color: var(--ink);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--green-deep);
+    position: relative;
+    overflow: hidden;
+    padding: 0 48px;
+    min-height: 380px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  /* geometric background pattern */
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      repeating-linear-gradient(
+        45deg,
+        rgba(255,255,255,.025) 0px,
+        rgba(255,255,255,.025) 1px,
+        transparent 1px,
+        transparent 60px
+      ),
+      repeating-linear-gradient(
+        -45deg,
+        rgba(255,255,255,.015) 0px,
+        rgba(255,255,255,.015) 1px,
+        transparent 1px,
+        transparent 60px
+      );
+    pointer-events: none;
+  }
+
+  /* large decorative circle */
+  .hero::after {
+    content: '';
+    position: absolute;
+    right: -120px;
+    top: -120px;
+    width: 500px;
+    height: 500px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,.06);
+    pointer-events: none;
+  }
+
+  .hero-inner {
+    position: relative;
+    z-index: 2;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+    padding: 64px 0 56px;
+  }
+
+  .hero-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .eyebrow-line {
+    width: 32px; height: 1px;
+    background: var(--accent);
+  }
+  .eyebrow-text {
+    font-size: .72rem;
+    font-weight: 600;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2.4rem, 5vw, 3.8rem);
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.1;
+    margin-bottom: 8px;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-arabic {
+    font-family: var(--font-arabic);
+    font-size: 1rem;
+    color: rgba(255,255,255,.45);
+    direction: rtl;
+    margin-bottom: 24px;
+    letter-spacing: .02em;
+  }
+
+  .hero-desc {
+    font-size: .95rem;
+    color: rgba(255,255,255,.6);
+    max-width: 480px;
+    line-height: 1.7;
+    margin-bottom: 36px;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 36px;
+    flex-wrap: wrap;
+  }
+  .hero-stat {}
+  .hero-stat-val {
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--white);
+    display: block;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .hero-stat-label {
+    font-size: .72rem;
+    color: rgba(255,255,255,.45);
+    text-transform: uppercase;
+    letter-spacing: .1em;
+  }
+  .stat-divider {
+    width: 1px;
+    background: rgba(255,255,255,.12);
+    align-self: stretch;
+  }
+
+  /* corner accent */
+  .hero-corner {
+    position: absolute;
+    right: 48px;
+    bottom: 40px;
+    z-index: 2;
+    text-align: right;
+  }
+  .hero-corner-text {
+    font-family: var(--font-display);
+    font-size: 5rem;
+    font-weight: 700;
+    color: rgba(255,255,255,.04);
+    line-height: 1;
+    letter-spacing: -.02em;
+    user-select: none;
+  }
+
+  /* ── NAV BAR ── */
+  .topbar {
+    background: rgba(27,94,32,.97);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(255,255,255,.08);
+    padding: 0 48px;
+    height: 62px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .logo {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--white);
+    text-decoration: none;
+    letter-spacing: .01em;
+  }
+  .logo span { color: var(--accent); }
+
+  .topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .nav-pill {
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 20px;
+    padding: 5px 14px;
+    font-size: .72rem;
+    color: rgba(255,255,255,.7);
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+  .nav-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: #4caf50;
+    box-shadow: 0 0 0 3px rgba(76,175,80,.2);
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%,100% { box-shadow: 0 0 0 3px rgba(76,175,80,.2); }
+    50%      { box-shadow: 0 0 0 6px rgba(76,175,80,.1); }
+  }
+
+  /* ── MAIN ── */
+  .main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 56px 48px 96px;
+  }
+
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 32px;
+  }
+  .section-label h2 {
+    font-family: var(--font-display);
+    font-size: 1.7rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .section-label-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+  .section-label-count {
+    font-size: .72rem;
+    font-weight: 600;
+    color: var(--muted);
+    letter-spacing: .1em;
+    text-transform: uppercase;
+  }
+
+  /* ── CARDS GRID ── */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+  }
+
+  .card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px 28px 24px;
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    position: relative;
+    overflow: hidden;
+    transition: transform .22s cubic-bezier(.22,1,.36,1),
+                box-shadow .22s cubic-bezier(.22,1,.36,1),
+                border-color .2s;
+    animation: cardIn .4s cubic-bezier(.22,1,.36,1) both;
+  }
+  .card:nth-child(1) { animation-delay: .05s; }
+  .card:nth-child(2) { animation-delay: .10s; }
+  .card:nth-child(3) { animation-delay: .15s; }
+  .card:nth-child(4) { animation-delay: .20s; }
+  .card:nth-child(5) { animation-delay: .25s; }
+
+  @keyframes cardIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 16px 48px rgba(30,80,30,.13);
+    border-color: var(--green-mid);
+  }
+
+  /* top accent line */
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--card-accent, var(--green));
+    opacity: 0;
+    transition: opacity .2s;
+  }
+  .card:hover::before { opacity: 1; }
+
+  .card-icon-wrap {
+    width: 52px; height: 52px;
+    border-radius: 14px;
+    background: var(--card-icon-bg, var(--green-light));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 18px;
+    transition: background .2s;
+  }
+  .card:hover .card-icon-wrap {
+    background: var(--card-icon-bg-hover, var(--green-mid));
+  }
+  .card-icon-wrap svg {
+    width: 26px; height: 26px;
+    stroke: var(--card-icon-color, var(--green));
+    fill: none;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .card-tag {
+    font-size: .65rem;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--card-tag-color, var(--green));
+    margin-bottom: 6px;
+  }
+
+  .card-title {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 8px;
+    line-height: 1.2;
+  }
+
+  .card-desc {
+    font-size: .83rem;
+    color: var(--muted);
+    line-height: 1.65;
+    flex: 1;
+    margin-bottom: 20px;
+  }
+
+  .card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid var(--border);
+    padding-top: 16px;
+  }
+  .card-filename {
+    font-size: .7rem;
+    color: var(--muted);
+    font-family: monospace;
+    letter-spacing: .02em;
+  }
+  .card-arrow {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: var(--green-light);
+    display: flex; align-items: center; justify-content: center;
+    transition: background .2s, transform .2s;
+  }
+  .card:hover .card-arrow {
+    background: var(--green);
+    transform: translateX(3px);
+  }
+  .card-arrow svg {
+    width: 15px; height: 15px;
+    stroke: var(--green);
+    fill: none;
+    stroke-width: 2.5;
+    transition: stroke .2s;
+  }
+  .card:hover .card-arrow svg { stroke: #fff; }
+
+  /* featured card (wider) */
+  .card.featured {
+    grid-column: span 2;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 28px;
+    padding: 32px;
+  }
+  .card.featured .card-icon-wrap {
+    width: 64px; height: 64px;
+    border-radius: 18px;
+    flex-shrink: 0;
+    margin-bottom: 0;
+  }
+  .card.featured .card-icon-wrap svg {
+    width: 32px; height: 32px;
+  }
+  .card.featured .card-body { flex: 1; }
+  .card.featured .card-title { font-size: 1.5rem; }
+  .card.featured .card-desc  { font-size: .88rem; }
+
+  .featured-badge {
+    position: absolute;
+    top: 18px; right: 18px;
+    background: var(--accent-soft);
+    color: #b45309;
+    font-size: .65rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    border-radius: 20px;
+    padding: 4px 12px;
+    border: 1px solid #fde68a;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--green-deep);
+    color: rgba(255,255,255,.5);
+    text-align: center;
+    padding: 28px 48px;
+    font-size: .75rem;
+    letter-spacing: .04em;
+  }
+  footer strong {
+    color: rgba(255,255,255,.8);
+    font-weight: 500;
+  }
+  footer .accent { color: var(--accent); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .hero { padding: 0 24px; }
+    .hero-inner { padding: 48px 0 40px; }
+    .topbar { padding: 0 24px; }
+    .main { padding: 36px 24px 64px; }
+    .hero-corner { display: none; }
+    .hero-stats { gap: 20px; }
+    .card.featured {
+      grid-column: span 1;
+      flex-direction: column;
+    }
+    .card.featured .card-body { width: 100%; }
+    .cards { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<nav class="topbar">
+  <a class="logo" href="index.html">Riyadh <span>Premium</span> Properties</a>
+  <div class="topbar-right">
+    <span class="nav-pill">REX01</span>
+    <div class="nav-dot" title="Live"></div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">
+      <div class="eyebrow-line"></div>
+      <span class="eyebrow-text">Property Management Platform</span>
+    </div>
+    <h1>Real Estate<br><em>Command Center</em></h1>
+    <div class="hero-arabic">مركز إدارة العقارات — الرياض</div>
+    <p class="hero-desc">
+      A unified platform for managing premium properties, client relationships,
+      and listings — built for the Saudi luxury real estate market.
+    </p>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <span class="hero-stat-val">5</span>
+        <span class="hero-stat-label">Modules</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="hero-stat">
+        <span class="hero-stat-val">SAR</span>
+        <span class="hero-stat-label">Currency</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="hero-stat">
+        <span class="hero-stat-val">2030</span>
+        <span class="hero-stat-label">Vision Aligned</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-corner">
+    <div class="hero-corner-text">REX</div>
+  </div>
+</section>
+
+<!-- MAIN -->
+<main class="main">
+
+  <div class="section-label">
+    <h2>Platform Modules</h2>
+    <div class="section-label-line"></div>
+    <span class="section-label-count">5 pages</span>
+  </div>
+
+  <div class="cards">
+
+    <!-- FEATURED: Clients List -->
+    <a class="card featured"
+       href="clients-list.html"
+       style="--card-accent:#3d9b42; --card-icon-bg:#e8f5e9; --card-icon-bg-hover:#c8e6c9; --card-icon-color:#2e7a32; --card-tag-color:#2e7a32;">
+      <div class="card-icon-wrap">
+        <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      </div>
+      <div class="card-body">
+        <div class="card-tag">Client Management</div>
+        <div class="card-title">Clients Directory</div>
+        <p class="card-desc">Browse and manage your full client roster. Filter by tier, sort by portfolio value, search by name — with rich client profiles, contact details, and property associations.</p>
+        <div class="card-footer">
+          <span class="card-filename">clients-list.html</span>
+          <div class="card-arrow">
+            <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </div>
+        </div>
+      </div>
+      <div class="featured-badge">★ Main Module</div>
+    </a>
+
+    <!-- Client Profile -->
+    <a class="card"
+       href="client-profile.html"
+       style="--card-accent:#0288d1; --card-icon-bg:#e1f5fe; --card-icon-bg-hover:#b3e5fc; --card-icon-color:#0277bd; --card-tag-color:#0277bd;">
+      <div class="card-icon-wrap">
+        <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </div>
+      <div class="card-tag">Client Detail</div>
+      <div class="card-title">Client Profile</div>
+      <p class="card-desc">Deep-dive view of an individual client — contact info, portfolio summary, property history, and relationship notes.</p>
+      <div class="card-footer">
+        <span class="card-filename">client-profile.html</span>
+        <div class="card-arrow">
+          <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </div>
+      </div>
+    </a>
+
+    <!-- Property Entry -->
+    <a class="card"
+       href="property_entry.html"
+       style="--card-accent:#f9a825; --card-icon-bg:#fff8e1; --card-icon-bg-hover:#ffecb3; --card-icon-color:#f57f17; --card-tag-color:#e65100;">
+      <div class="card-icon-wrap">
+        <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      </div>
+      <div class="card-tag">Property Entry</div>
+      <div class="card-title">Add Property</div>
+      <p class="card-desc">Submit new listings with images, full specs, amenities, and pricing in SAR. Edit existing entries or export any listing directly to PDF.</p>
+      <div class="card-footer">
+        <span class="card-filename">property_entry.html</span>
+        <div class="card-arrow">
+          <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </div>
+      </div>
+    </a>
+
+    <!-- Property Details -->
+    <a class="card"
+       href="property-details.html"
+       style="--card-accent:#6a1b9a; --card-icon-bg:#f3e5f5; --card-icon-bg-hover:#e1bee7; --card-icon-color:#6a1b9a; --card-tag-color:#6a1b9a;">
+      <div class="card-icon-wrap">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+      </div>
+      <div class="card-tag">Property Detail</div>
+      <div class="card-title">Property Details</div>
+      <p class="card-desc">Full property detail view — image gallery, floor plan, location map, specs breakdown, and comparable listings in the same neighborhood.</p>
+      <div class="card-footer">
+        <span class="card-filename">property-details.html</span>
+        <div class="card-arrow">
+          <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </div>
+      </div>
+    </a>
+
+    <!-- B1 -->
+    <a class="card"
+       href="B1.html"
+       style="--card-accent:#00796b; --card-icon-bg:#e0f2f1; --card-icon-bg-hover:#b2dfdb; --card-icon-color:#00695c; --card-tag-color:#00695c;">
+      <div class="card-icon-wrap">
+        <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+      </div>
+      <div class="card-tag">Dashboard</div>
+      <div class="card-title">B1 Overview</div>
+      <p class="card-desc">Analytics and overview dashboard — market insights, portfolio performance, and key metrics for the Riyadh premium segment.</p>
+      <div class="card-footer">
+        <span class="card-filename">B1.html</span>
+        <div class="card-arrow">
+          <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </div>
+      </div>
+    </a>
+
+  </div>
+</main>
+
+<footer>
+  <strong>Riyadh <span class="accent">Premium</span> Properties</strong> &nbsp;·&nbsp;
+  مشاريع العقارات الفاخرة &nbsp;·&nbsp;
+  Vision 2030 Aligned &nbsp;·&nbsp;
+  REX01
+</footer>
+
+</body>
+</html>
